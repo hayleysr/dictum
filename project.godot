@@ -14,6 +14,10 @@ config/name="Dictum"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+YarnSpinner="*uid://bhiw7fae5n1e8"
+
 [dotnet]
 
 project/assembly_name="Dictum"
@@ -22,6 +26,10 @@ project/assembly_name="Dictum"
 
 version_control/plugin_name="GitPlugin"
 version_control/autoload_on_startup=true
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/yarn_spinner/plugin.cfg")
 
 [physics]
 
