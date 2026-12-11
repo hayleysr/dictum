@@ -1,0 +1,14 @@
+[remap]
+
+importer="yarn_spinner.yarn_file"
+type="Resource"
+uid="uid://iej57w2ueihc"
+path="res://.godot/imported/dictum.yarn-b30471cda192a1724fcb8fb45726986a.res"
+
+[deps]
+
+source_file="res://dictum.yarn"
+dest_files=["res://.godot/imported/dictum.yarn-b30471cda192a1724fcb8fb45726986a.res"]
+
+[params]
+
