@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="Dictum"
+run/main_scene="uid://chgutb85xxh5b"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+YarnSpinner="*uid://bhiw7fae5n1e8"
 
 [dotnet]
 
@@ -23,6 +28,10 @@ project/assembly_name="Dictum"
 version_control/plugin_name="GitPlugin"
 version_control/autoload_on_startup=true
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/yarn_spinner/plugin.cfg")
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
@@ -30,3 +39,7 @@ version_control/autoload_on_startup=true
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+
+[yarn_spinner]
+
+compiler/ysc_path="C:\\Users\\fireh\\.dotnet\\tools\\ysc.exe"

@@ -1,0 +1,90 @@
+title: Start
+position: 0, 0
+---
+<<declare $number = 99999>>
+<<declare $name= "Skylar White">>
+<<declare $condition = false>>
+
+<<jump DemoScene>>
+===
+
+title: DemoScene
+when: $condition == false
+when: $number > 0
+position: 0, 1
+---
+    <<set $number to ($number - 1)>>
+
+    Protag: Whoa! Where am I?
+    Farul: You're in the Demo Scene!
+    Protag: And what does the demo scene do?
+    Farul: Why don't you check a button and find out?
+    -> Okay.
+        <<detour CasualDialogue>>
+    -> I don't really like pressing buttons
+        <<detour AggressiveDialogue>>
+    Why don't we see what happens if-
+    <<if $condition is false>>
+        <<set $condition to true>>
+    <<endif>>
+===
+
+title: CasualDialogue
+---
+    Farul: Great job clicking a button! We don't always have to jump scenes, though.
+    -> Really?
+        Farul: Yeah! I can put dialogue here if it's super short.
+        Farul: Or if it's the end of a dialogue tree. Haha.
+        Protag: Sure. That makes sense.
+    -> I knew that.
+        Farul: Oh ho ho, look who's super clever.
+        Farul: You wanna teach me something else?
+        Farul: Go on. Show me something cool.
+        -> Set the Variable to true
+            Protag: Watch this.
+            <<set $condition to true>>
+            Farul: Uhh, nothing happened.
+        -> Set the Variable to false
+            Protag: Watch this.
+            <<set $condition to false>>
+            Farul: Whoa! I get the feeling something is gonna happen when we return to the main room!
+    -> I'm done talking to you.
+        <<return>>
+===
+
+title: AggressiveDialogue
+---
+    Farul: Well, that's lame.
+    Protag: But you know what I DO like doing?
+    Farul: What?
+    Protag: Setting bombs.
+    <<set $number to 2>>
+    Farul: Huh???
+    Protag: You don't have much time left...
+    Protag: Better run.
+    <<return>>
+===
+
+title: DemoScene
+when: $condition == true
+position: 0, 2
+---
+    Farul: Something has happened!
+    Protag: You don't mean... the condition!
+    Farul: That's right! We're technically in the same scene with the same name
+    Farul: But it reads as a different node, because we're in a different condition!
+    Protag: That's wicked.
+    <<return>>
+===
+
+title: DemoScene
+when: $number <= 0
+---
+    Protag: aaaand, BOOM!
+    Farul: WHAT?!
+    Protag: Hahaha, that's my bomb. You're dead now.
+    Farul:
+    Protag:
+    Farul:
+    Protag: Huh. Well that kind of sucked.
+===
