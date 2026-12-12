@@ -1,3 +1,67 @@
 [gd_scene format=3 uid="uid://chgutb85xxh5b"]
 
+[ext_resource type="Script" uid="uid://flra500ihbix" path="res://addons/yarn_spinner/dialogue_runner.gd" id="1_ewd04"]
+[ext_resource type="Resource" uid="uid://bp56da26rp0na" path="res://dictum.yarnproject" id="2_ewd04"]
+[ext_resource type="Script" uid="uid://cged8u182768u" path="res://addons/yarn_spinner/ui/line_presenter.gd" id="3_7f57q"]
+[ext_resource type="Script" uid="uid://cogqy630mjgv7" path="res://addons/yarn_spinner/ui/options_presenter.gd" id="4_0owry"]
+
 [node name="Spawn" type="Node2D" unique_id=1829449174]
+
+[node name="YarnDialogueRunner" type="Node" parent="." unique_id=2111847629 node_paths=PackedStringArray("presenters")]
+script = ExtResource("1_ewd04")
+yarn_project = ExtResource("2_ewd04")
+auto_start = true
+presenters = [NodePath("../CanvasLayer/YarnLinePresenter"), NodePath("../CanvasLayer/YarnOptionsPresenter")]
+discovery_root = NodePath("..")
+metadata/_custom_type_script = "uid://flra500ihbix"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1173935276]
+
+[node name="YarnLinePresenter" type="Node" parent="CanvasLayer" unique_id=1080977896 node_paths=PackedStringArray("text_label", "character_label", "character_container", "continue_indicator")]
+script = ExtResource("3_7f57q")
+text_label = NodePath("PanelContainer/VBoxContainer/TextLabel")
+character_label = NodePath("PanelContainer/VBoxContainer/CharacterLabel")
+character_container = NodePath("PanelContainer/VBoxContainer/CharacterLabel")
+continue_indicator = NodePath("PanelContainer/VBoxContainer/ContinueIndicator")
+typewriter_mode = 0
+auto_advance = true
+metadata/_custom_type_script = "uid://cged8u182768u"
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/YarnLinePresenter" unique_id=1219999256]
+offset_left = 1.0
+offset_top = 3.0
+offset_right = 649.0
+offset_bottom = 154.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/YarnLinePresenter/PanelContainer" unique_id=1945477527]
+layout_mode = 2
+
+[node name="CharacterLabel" type="Label" parent="CanvasLayer/YarnLinePresenter/PanelContainer/VBoxContainer" unique_id=910837179]
+layout_mode = 2
+text = "Character"
+
+[node name="TextLabel" type="RichTextLabel" parent="CanvasLayer/YarnLinePresenter/PanelContainer/VBoxContainer" unique_id=1469289803]
+layout_mode = 2
+text = "Line text
+
+
+
+"
+fit_content = true
+
+[node name="ContinueIndicator" type="Label" parent="CanvasLayer/YarnLinePresenter/PanelContainer/VBoxContainer" unique_id=1529030686]
+layout_mode = 2
+text = "Continue"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="YarnOptionsPresenter" type="Node" parent="CanvasLayer" unique_id=1185504644 node_paths=PackedStringArray("options_container")]
+script = ExtResource("4_0owry")
+options_container = NodePath("OptionsContainer")
+metadata/_custom_type_script = "uid://cogqy630mjgv7"
+
+[node name="OptionsContainer" type="VBoxContainer" parent="CanvasLayer/YarnOptionsPresenter" unique_id=1322633051]
+offset_left = 1.0
+offset_right = 16.858433
+offset_bottom = 19.897976
+scale = Vector2(8.071416, 3.919997)
