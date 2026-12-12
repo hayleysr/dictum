@@ -27,6 +27,7 @@ position: 0, 1
     <<if $condition is false>>
         <<set $condition to true>>
     <<endif>>
+    <<jump DemoScene>>
 ===
 
 title: CasualDialogue
