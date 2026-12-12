@@ -7,10 +7,16 @@ var demo = preload("res://scenes/dialogue/demo/demo.tscn")
 func _ready() -> void:
 	pass # Replace with function body.
 
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta: float) -> void:
+	#pass
+
 func instantiate_battle(enemy_sprite) -> void:
 	var instance = battle.instantiate()
 	var sprite = Sprite2D.new()
 	sprite.texture = load(enemy_sprite)
+	sprite.position = Vector2(464, 100)
+	sprite.scale = Vector2(1.5, 1.5)
 	instance.add_child(sprite)
 	get_tree().change_scene_to_node(instance)
 	
@@ -24,10 +30,6 @@ func instantiate_2pdialogue(player_sprite, npc_sprite) -> void:
 	instance.add_child(npcSprite)
 	get_tree().change_scene_to_node(instance)
 	
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
 
 func _on_tut_node_pressed() -> void:
 	var sprite = "res://scenes/battle/enemy_sprite.png"

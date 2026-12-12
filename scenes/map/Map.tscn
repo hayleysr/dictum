@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://bo5t3ip0wmq3o"]
 
 [ext_resource type="Script" uid="uid://cesyu8401pjch" path="res://scenes/map/map.gd" id="1_ub3q0"]
+[ext_resource type="Texture2D" uid="uid://snqdanmer00e" path="res://scenes/map/wooden-floor-background_53876-88628.png" id="2_hgphw"]
 [ext_resource type="FontFile" uid="uid://22evpt6iij48" path="res://fonts/departure-mono/web/static/files/departure-mono-latin-400-normal.woff" id="2_nuen2"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i5xmn"]
+texture = ExtResource("2_hgphw")
 
 [node name="Map" type="Control" unique_id=942319864]
 layout_mode = 3
@@ -11,6 +15,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ub3q0")
+
+[node name="Panel" type="Panel" parent="." unique_id=1286328851]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_i5xmn")
 
 [node name="Button" type="Button" parent="." unique_id=720272544]
 layout_mode = 1

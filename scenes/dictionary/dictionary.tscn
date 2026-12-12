@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://b735wdt0n2qjl"]
+
+[ext_resource type="Texture2D" uid="uid://kb0c0lyv15qx" path="res://scenes/dictionary/my-desktop-background-ill-add-a-new-book-to-the-shelves-v0-uzry4qsccota1.png" id="1_00miv"]
+[ext_resource type="Script" uid="uid://bxwqcnvoryie0" path="res://scenes/dictionary/verb_list.gd" id="2_h5481"]
+[ext_resource type="Script" uid="uid://cebtqq2cqn2fe" path="res://scenes/dictionary/adverb_list.gd" id="3_ylou8"]
+[ext_resource type="Script" uid="uid://clntpr4v6bj37" path="res://scenes/dictionary/noun_list.gd" id="4_6msd6"]
+
+[sub_resource type="GDScript" id="GDScript_00miv"]
+script/source = "extends Control
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wsa6g"]
+texture = ExtResource("1_00miv")
+
+[node name="Dictionary" type="Control" unique_id=1371572502]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_00miv")
+
+[node name="Panel" type="Panel" parent="." unique_id=91058496]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_wsa6g")
+
+[node name="Button" type="Button" parent="." unique_id=1400655993]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -34.0
+offset_top = -38.0
+offset_right = 35.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Return"
+
+[node name="VerbList" type="ItemList" parent="." unique_id=318651813]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -193.5
+offset_right = 193.0
+offset_bottom = 193.5
+grow_vertical = 2
+script = ExtResource("2_h5481")
+
+[node name="AdverbList" type="ItemList" parent="." unique_id=458028044]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.5
+offset_top = -193.5
+offset_right = 96.5
+offset_bottom = 193.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_ylou8")
+
+[node name="NounList" type="ItemList" parent="." unique_id=122745654]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -193.0
+offset_top = -193.5
+offset_bottom = 193.5
+grow_horizontal = 0
+grow_vertical = 2
+script = ExtResource("4_6msd6")
