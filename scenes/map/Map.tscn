@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bo5t3ip0wmq3o"]
 
+[ext_resource type="Script" uid="uid://cesyu8401pjch" path="res://scenes/map/map.gd" id="1_ub3q0"]
 [ext_resource type="FontFile" uid="uid://22evpt6iij48" path="res://fonts/departure-mono/web/static/files/departure-mono-latin-400-normal.woff" id="2_nuen2"]
 
 [node name="Map" type="Control" unique_id=942319864]
@@ -7,10 +8,9 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 33.0
-offset_bottom = 17.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ub3q0")
 
 [node name="Button" type="Button" parent="." unique_id=720272544]
 layout_mode = 1
@@ -27,3 +27,5 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_nuen2")
 text = "Tutorial"
+
+[connection signal="pressed" from="Button" to="." method="_on_tut_node_pressed"]
