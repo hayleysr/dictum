@@ -1,6 +1,7 @@
 extends Control
 
 var battle = preload("res://scenes/battle/battle.tscn")
+var demo = preload("res://scenes/dialogue/demo/demo.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -13,7 +14,16 @@ func instantiate_battle(enemy_sprite) -> void:
 	instance.add_child(sprite)
 	get_tree().change_scene_to_node(instance)
 	
-
+func instantiate_2pdialogue(player_sprite, npc_sprite) -> void:
+	var instance = demo.instantiate()
+	var playerSprite = Sprite2D.new()
+	var npcSprite = Sprite2D.new()
+	playerSprite.texture = load(player_sprite)
+	npcSprite.texture = load(npc_sprite)
+	instance.add_child(playerSprite)
+	instance.add_child(npcSprite)
+	get_tree().change_scene_to_node(instance)
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
@@ -23,3 +33,7 @@ func _on_tut_node_pressed() -> void:
 	var sprite = "res://scenes/battle/enemy_sprite.png"
 	instantiate_battle(sprite)
 	
+func _on_dialogue_node_pressed() -> void:
+	var farul = "res://characters/npc/farul/farul.png"
+	var protag = "res://characters/player/protag.png"
+	instantiate_2pdialogue(protag, farul)

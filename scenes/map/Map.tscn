@@ -28,4 +28,11 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_nuen2")
 text = "Tutorial"
 
+[node name="Dialogue" type="Button" parent="." unique_id=798435233]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Dialogue"
+
 [connection signal="pressed" from="Button" to="." method="_on_tut_node_pressed"]
+[connection signal="pressed" from="Dialogue" to="." method="_on_dialogue_node_pressed"]

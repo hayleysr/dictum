@@ -1,11 +1,11 @@
-[gd_scene format=3 uid="uid://chgutb85xxh5b"]
+[gd_scene format=3 uid="uid://da7jfpa6fq33h"]
 
 [ext_resource type="Script" uid="uid://flra500ihbix" path="res://addons/yarn_spinner/dialogue_runner.gd" id="1_ewd04"]
 [ext_resource type="Resource" uid="uid://bp56da26rp0na" path="res://dictum.yarnproject" id="2_ewd04"]
 [ext_resource type="Script" uid="uid://cged8u182768u" path="res://addons/yarn_spinner/ui/line_presenter.gd" id="3_7f57q"]
 [ext_resource type="Script" uid="uid://cogqy630mjgv7" path="res://addons/yarn_spinner/ui/options_presenter.gd" id="4_0owry"]
 
-[node name="Spawn" type="Node2D" unique_id=1829449174]
+[node name="demo" type="Node2D" unique_id=1829449174]
 
 [node name="YarnDialogueRunner" type="Node" parent="." unique_id=2111847629 node_paths=PackedStringArray("presenters")]
 script = ExtResource("1_ewd04")
@@ -24,7 +24,6 @@ character_label = NodePath("PanelContainer/VBoxContainer/CharacterLabel")
 character_container = NodePath("PanelContainer/VBoxContainer/CharacterLabel")
 continue_indicator = NodePath("PanelContainer/VBoxContainer/ContinueIndicator")
 typewriter_mode = 0
-auto_advance = true
 metadata/_custom_type_script = "uid://cged8u182768u"
 
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/YarnLinePresenter" unique_id=1219999256]
