@@ -11,12 +11,19 @@ config_version=5
 [application]
 
 config/name="Dictum"
+run/main_scene="uid://sjwi1ovbxa0m"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 YarnSpinner="*uid://bhiw7fae5n1e8"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=480
+window/stretch/mode="canvas_items"
 
 [dotnet]
 
