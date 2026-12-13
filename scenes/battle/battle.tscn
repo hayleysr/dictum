@@ -45,6 +45,13 @@ offset_right = 117.0
 offset_bottom = 15.5
 grow_horizontal = 2
 grow_vertical = 2
+alignment = 1
+context_menu_enabled = false
+emoji_menu_enabled = false
+shortcut_keys_enabled = false
+middle_mouse_paste_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
 script = ExtResource("3_0yh6x")
 
 [node name="PlayerShout" type="Label" parent="Control" unique_id=1501220357]
@@ -105,6 +112,19 @@ offset_bottom = 14.5
 grow_horizontal = 0
 grow_vertical = 2
 text = "Dictionary"
+
+[node name="TimerLabel" type="Label" parent="Control" unique_id=476026300]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -21.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
 
 [node name="TurnTimer" type="Timer" parent="." unique_id=462575765]
 wait_time = 30.0
