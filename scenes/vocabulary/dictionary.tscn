@@ -1,9 +1,4 @@
-[gd_scene format=3 uid="uid://b735wdt0n2qjl"]
-
-[ext_resource type="Texture2D" uid="uid://kb0c0lyv15qx" path="res://scenes/dictionary/my-desktop-background-ill-add-a-new-book-to-the-shelves-v0-uzry4qsccota1.png" id="1_00miv"]
-[ext_resource type="Script" uid="uid://bxwqcnvoryie0" path="res://scenes/dictionary/verb_list.gd" id="2_h5481"]
-[ext_resource type="Script" uid="uid://cebtqq2cqn2fe" path="res://scenes/dictionary/adverb_list.gd" id="3_ylou8"]
-[ext_resource type="Script" uid="uid://clntpr4v6bj37" path="res://scenes/dictionary/noun_list.gd" id="4_6msd6"]
+[gd_scene format=3 uid="uid://dcr16x4bqbc8f"]
 
 [sub_resource type="GDScript" id="GDScript_00miv"]
 script/source = "extends Control
@@ -19,8 +14,11 @@ func _process(delta: float) -> void:
 	pass
 "
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pj6dj"]
+load_path = "res://.godot/imported/my-desktop-background-ill-add-a-new-book-to-the-shelves-v0-uzry4qsccota1.png-de4cacb7de79844864581214d0a45770.ctex"
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wsa6g"]
-texture = ExtResource("1_00miv")
+texture = SubResource("CompressedTexture2D_pj6dj")
 
 [node name="Dictionary" type="Control" unique_id=1371572502]
 layout_mode = 3
@@ -64,7 +62,6 @@ offset_top = -193.5
 offset_right = 193.0
 offset_bottom = 193.5
 grow_vertical = 2
-script = ExtResource("2_h5481")
 
 [node name="AdverbList" type="ItemList" parent="." unique_id=458028044]
 layout_mode = 1
@@ -79,7 +76,6 @@ offset_right = 96.5
 offset_bottom = 193.5
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("3_ylou8")
 
 [node name="NounList" type="ItemList" parent="." unique_id=122745654]
 layout_mode = 1
@@ -93,4 +89,3 @@ offset_top = -193.5
 offset_bottom = 193.5
 grow_horizontal = 0
 grow_vertical = 2
-script = ExtResource("4_6msd6")
