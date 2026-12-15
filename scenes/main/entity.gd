@@ -4,8 +4,10 @@ var max_hp: int
 var hp: int
 var armor: int = 0
 var vocabulary: Vocabulary = Vocabulary.new()
+var name: String
 
-func _init(hitpoints: int, words: Array[Word] = []) -> void:
+func _init(name_value: String, hitpoints: int, words: Array[Word] = []) -> void:
+	name = name_value
 	max_hp = hitpoints
 	hp = max_hp
 	for word in words:

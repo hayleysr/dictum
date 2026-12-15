@@ -4,6 +4,8 @@ func _init() -> void:
 	name = "know"
 	
 func say(player: Entity, target: Entity) -> void:
-	
-	var rand_word: Word = target.vocabulary.return_random_word()
-	player.vocabulary.learn_word(rand_word)
+	if float(target.hp) / float(target.max_hp) < .1 or len(player.vocabulary.known_words) == 1:
+		var rand_word: Word = target.vocabulary.return_random_word()
+		player.vocabulary.learn_word(rand_word)
+	else:
+		print(target.name, " refuses to yield!")

@@ -1,8 +1,8 @@
 extends Node2D
 
 var pw_dictionary = PowerWordDictionary.new()
-var player = Entity.new(20, [pw_dictionary.know])
-var enemy = Entity.new(10, [pw_dictionary.slap, pw_dictionary.slash])
+var player = Entity.new("Godot", 20, [pw_dictionary.know])
+var enemy = Entity.new("Farul", 10, [pw_dictionary.slap, pw_dictionary.slash])
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
