@@ -1,6 +1,6 @@
 class_name Verb extends Word
 
-@export var damage_value: int
+var damage_value: int
 
 func _init(new_name: String, dmg: int = 0) -> void:
 	word_type = "Noun"
@@ -8,5 +8,6 @@ func _init(new_name: String, dmg: int = 0) -> void:
 	damage_value = dmg
 
 # TODO: Replace parameters with Player & Enemy classes
-func say(origin_vocabulary: Vocabulary, target_vocabulary: Vocabulary) -> void:
-	print("Dealing ", damage_value, " damage!")
+func say(origin: Entity, target: Entity) -> void:
+	# origin may be used later to modify damage values
+	target.take_dmg(damage_value)

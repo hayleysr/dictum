@@ -1,0 +1,42 @@
+class_name Entity
+
+var max_hp: int
+var hp: int
+var armor: int = 0
+var vocabulary: Vocabulary = Vocabulary.new()
+
+func _init(hitpoints: int, words: Array[Word] = []) -> void:
+	max_hp = hitpoints
+	hp = max_hp
+	for word in words:
+		vocabulary.learn_word(word)
+
+func take_dmg(value: int):
+	var overflow: int = 0
+	if armor > 0:
+		overflow = armor - value
+		remove_armor(value)
+	
+	if overflow != 0:
+		value = overflow
+	
+	if value > hp:
+		hp = 0
+	else:
+		hp = hp - value
+
+func add_hp(value: int):
+	var total: int = hp + value
+	if total < max_hp:
+		hp = total
+	else:
+		hp = max_hp
+
+func remove_armor(value: int):
+	if value > armor:
+		armor = 0
+	else:
+		armor = armor - value
+
+func add_armor(value: int):
+	armor = armor + value

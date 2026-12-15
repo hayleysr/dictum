@@ -1,12 +1,7 @@
-class_name Vocabulary extends PowerWordDictionary
+class_name Vocabulary
 
 # The words known by any entity
-@export var known_words: Array = []
-
-func _init(words: Array[Word] = []):
-	# start with an intial vocabulary, primarily for enemies
-	for word in words:
-		learn_word(word)
+var known_words: Array = []
 
 func learn_word(word: Word) -> void:
 	if word in known_words:
