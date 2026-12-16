@@ -46,10 +46,6 @@ func update_match_label(new_text: String) -> void:
 	$Control/MatchLabel.text = new_text
 
 func _on_line_edit_text_changed(new_text: String) -> void:
-	 #Displays a word in the player's known words above the input that most 
-	 #closesly matches what the player is typing
-	 #https://en.wikipedia.org/wiki/Levenshtein_distance
-	 #TODO: Implement fuzzy search algorithm
 	var known_word_names: Array[String]
 	for word in player.vocabulary.known_words:
 		known_word_names.append(word.name)
