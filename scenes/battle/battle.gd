@@ -40,13 +40,25 @@ func _on_line_edit_text_submitted(new_text: String) -> void:
 		# TODO: Implement turn end logic
 	else:
 		print("You don't know ", new_text, "!")
+		
 
-#func _on_line_edit_text_changed(new_text: String) -> void:
-	# Displays a word in the player's known words above the input that most 
-	# closesly matches what the player is typing
-	# https://en.wikipedia.org/wiki/Levenshtein_distance
-	# TODO: Implement fuzzy search algorithm
-	#var reg = RegEx.new()
+func update_match_label(new_text: String) -> void:
+	$Control/MatchLabel.text = new_text
+
+func _on_line_edit_text_changed(new_text: String) -> void:
+	 #Displays a word in the player's known words above the input that most 
+	 #closesly matches what the player is typing
+	 #https://en.wikipedia.org/wiki/Levenshtein_distance
+	 #TODO: Implement fuzzy search algorithm
+	var known_word_names: Array[String]
+	for word in player.vocabulary.known_words:
+		known_word_names.append(word.name)
+	var entries := Fuz.ListComparisons(new_text, known_word_names)
+	if len(entries) != 0:
+		var best_match: String = entries[0].comparedTo
+		update_match_label(best_match)
+	else:
+		update_match_label("")
 
 func _on_turn_timer_timeout() -> void:
 	# TODO: Implement logic for determining which turn begins next
