@@ -10,8 +10,8 @@ var type: String
 func _init(name_value: String, type_value: String, hitpoints: int, words: Array[Word] = []) -> void:
 	name = name_value
 	max_hp = hitpoints
-	type = type_value
 	hp = max_hp
+	type = type_value
 	
 	for word in words:
 		vocabulary.learn_word(self, word)

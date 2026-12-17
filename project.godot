@@ -19,7 +19,6 @@ config/icon="res://icon.svg"
 [autoload]
 
 YarnSpinner="*res://addons/yarn_spinner/yarn_spinner.gd"
-Hud="*uid://udlx22gnqrwb"
 Main="*uid://dvmhc14ve63gj"
 
 [display]
