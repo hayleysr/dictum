@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://1bl0chqtsutk" path="res://scenes/battle/player_sprite.png" id="1_7gynk"]
 [ext_resource type="Script" uid="uid://bkw2nr4xjpptx" path="res://scenes/battle/battle.gd" id="1_xd4uy"]
 [ext_resource type="Script" uid="uid://bxodnxud5w3ou" path="res://scenes/battle/line_edit.gd" id="3_0yh6x"]
+[ext_resource type="FontFile" uid="uid://b2agsplklv11l" path="res://fonts/noto-sans-cuneiform/desktop/NotoSansCuneiform-Regular.ttf" id="3_h0kxc"]
 [ext_resource type="Script" uid="uid://wcpdb00nmrd5" path="res://scenes/battle/item_list.gd" id="4_h0kxc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mw1mh"]
@@ -31,11 +32,13 @@ offset_bottom = 481.0
 
 [node name="Panel" type="Panel" parent="Control" unique_id=716178111]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 12
+anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -75.0
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_mw1mh")
 
 [node name="LineEdit" type="LineEdit" parent="Control" unique_id=534937841]
@@ -51,6 +54,7 @@ offset_right = 117.0
 offset_bottom = 15.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_h0kxc")
 alignment = 1
 context_menu_enabled = false
 emoji_menu_enabled = false
@@ -66,6 +70,7 @@ offset_left = 230.0
 offset_top = -223.0
 offset_right = 270.0
 offset_bottom = -202.0
+theme_override_fonts/font = ExtResource("3_h0kxc")
 
 [node name="FleeButton" type="Button" parent="Control" unique_id=1888552570]
 layout_mode = 1

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://udlx22gnqrwb"]
+
+[ext_resource type="Script" uid="uid://dvmhc14ve63gj" path="res://scenes/main/main.gd" id="1_gwv7x"]
+
+[node name="Hud" type="Control" unique_id=427924308]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gwv7x")
+
+[node name="Panel" type="Panel" parent="." unique_id=215046970]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 43.0
+grow_horizontal = 2
+
+[node name="HpLabel" type="Label" parent="." unique_id=638351068]
+layout_mode = 0
+offset_top = 1.5
+offset_right = 64.0
+offset_bottom = 22.5
+theme_override_font_sizes/font_size = 10
+text = "Hit Points"
+
+[node name="LifeBar" type="ProgressBar" parent="." unique_id=1565469922]
+layout_mode = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -224.5
+offset_right = 115.0
+offset_bottom = -209.5
+grow_vertical = 2
+theme_override_font_sizes/font_size = 8

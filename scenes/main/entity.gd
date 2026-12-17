@@ -5,13 +5,16 @@ var hp: int
 var armor: int = 0
 var vocabulary: Vocabulary = Vocabulary.new()
 var name: String
+var type: String
 
-func _init(name_value: String, hitpoints: int, words: Array[Word] = []) -> void:
+func _init(name_value: String, type_value: String, hitpoints: int, words: Array[Word] = []) -> void:
 	name = name_value
 	max_hp = hitpoints
+	type = type_value
 	hp = max_hp
+	
 	for word in words:
-		vocabulary.learn_word(word)
+		vocabulary.learn_word(self, word)
 
 func take_dmg(value: int):
 	var overflow: int = 0

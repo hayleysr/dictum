@@ -1,11 +1,11 @@
 extends Node2D
 
-var pw_dictionary = PowerWordDictionary.new()
-var player = Entity.new("Godot", 20, [pw_dictionary.know])
-var enemy = Entity.new("Farul", 10, [pw_dictionary.slap, pw_dictionary.slash])
+var pw_dictionary = Main.pw_dictionary
+var enemy = Entity.new("Farul", "npc", 10, [pw_dictionary.slap, pw_dictionary.slash])
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Main.player.take_dmg(5)
 	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -28,12 +28,12 @@ func _on_flee_button_pressed() -> void:
 func _on_line_edit_text_submitted(new_text: String) -> void:
 	# Only the player can submit words via line text
 	
-	var sent_word = player.vocabulary.return_word(new_text)
+	var sent_word = Main.player.vocabulary.return_word(new_text)
 	if sent_word != null:
 		$Control/LineEdit.clear()
 		$Control/PlayerShout.text = new_text + "!"
 		$ShoutTimer.start()
-		sent_word.say(player, enemy)
+		sent_word.say(Main.player, enemy)
 		print("Turn ended (entered word)")
 		$TurnTimer.start()
 		
