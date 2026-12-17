@@ -49,7 +49,6 @@ func _ready() -> void:
 	if button != null and not button.pressed.is_connected(_on_button_pressed):
 		button.pressed.connect(_on_button_pressed)
 
-
 func _find_child_of_type(type_name: String) -> Node:
 	for child in get_children():
 		if child.get_class() == type_name:
@@ -154,10 +153,8 @@ func invoke_option_selected() -> void:
 	_has_submitted_selection = true
 	option_selected.emit(option_index)
 
-
 func _on_button_pressed() -> void:
 	invoke_option_selected()
-
 
 func get_button() -> Button:
 	return button
