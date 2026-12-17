@@ -2,6 +2,7 @@ class_name Know extends Verb
 
 func _init() -> void:
 	name = "know"
+	glyph = "𐡪𐡭𐡮𐡶"
 	
 func say(player: Entity, target: Entity) -> void:
 	if float(target.hp) / float(target.max_hp) < .1 or len(player.vocabulary.known_words) == 1:

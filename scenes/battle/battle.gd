@@ -52,7 +52,7 @@ func enemy_turn() -> void:
 		word.say(enemy, player)
 	elif word.word_type == "noun":
 		word.say()
-	$EnemyShout.text = word.name
+	$EnemyShout.text = word.glyph
 	$EnemyShoutTimer.start()
 	end_turn()
 
@@ -73,7 +73,7 @@ func _on_line_edit_text_submitted(new_text: String) -> void:
 	var sent_word = player.vocabulary.return_word(new_text)
 	if sent_word != null:
 		$Control/LineEdit.clear()
-		$Control/PlayerShout.text = new_text + "!"
+		$Control/PlayerShout.text = sent_word.glyph
 		$PlayerShoutTimer.start()
 		sent_word.say(player, enemy)
 		end_turn()
@@ -91,7 +91,8 @@ func _on_line_edit_text_changed(new_text: String) -> void:
 	var entries := Fuz.ListComparisons(new_text, known_word_names)
 	if len(entries) != 0:
 		var best_match: String = entries[0].comparedTo
-		update_match_label(best_match)
+		var glyph: String = player.vocabulary.return_word(best_match).glyph
+		update_match_label(glyph)
 	else:
 		update_match_label("")
 

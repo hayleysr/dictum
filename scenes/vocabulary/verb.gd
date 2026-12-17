@@ -2,9 +2,10 @@ class_name Verb extends Word
 
 var damage_value: int
 
-func _init(new_name: String, dmg: int = 0) -> void:
+func _init(new_name: String, new_glyph: String, dmg: int = 0) -> void:
 	word_type = "Noun"
 	name = new_name
+	glyph = new_glyph
 	damage_value = dmg
 
 # TODO: Replace parameters with Player & Enemy classes

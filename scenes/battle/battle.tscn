@@ -3,8 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://1bl0chqtsutk" path="res://scenes/battle/player_sprite.png" id="1_7gynk"]
 [ext_resource type="Script" uid="uid://bkw2nr4xjpptx" path="res://scenes/battle/battle.gd" id="1_xd4uy"]
 [ext_resource type="Script" uid="uid://bxodnxud5w3ou" path="res://scenes/battle/line_edit.gd" id="3_0yh6x"]
-[ext_resource type="FontFile" uid="uid://b2agsplklv11l" path="res://fonts/noto-sans-cuneiform/desktop/NotoSansCuneiform-Regular.ttf" id="3_h0kxc"]
+[ext_resource type="FontFile" uid="uid://jyk6e4gnue73" path="res://fonts/noto-sans-cuneiform/web/static/files/noto-sans-cuneiform-cuneiform-400-normal.woff" id="3_h0kxc"]
 [ext_resource type="Script" uid="uid://wcpdb00nmrd5" path="res://scenes/battle/item_list.gd" id="4_h0kxc"]
+[ext_resource type="FontFile" uid="uid://bgn2qs7jh4jkh" path="res://fonts/departure-mono/desktop/DepartureMono-Regular.otf" id="4_pll4o"]
+[ext_resource type="FontFile" uid="uid://b2agsplklv11l" path="res://fonts/noto-sans-cuneiform/desktop/NotoSansCuneiform-Regular.ttf" id="6_py4tk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mw1mh"]
 bg_color = Color(0.4083916, 0.60045075, 0.911112, 1)
@@ -30,6 +32,7 @@ offset_left = 410.0
 offset_top = 20.0
 offset_right = 450.0
 offset_bottom = 41.0
+theme_override_fonts/font = ExtResource("3_h0kxc")
 
 [node name="Control" type="Control" parent="." unique_id=427835118]
 layout_mode = 3
@@ -62,7 +65,7 @@ offset_right = 117.0
 offset_bottom = 15.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("3_h0kxc")
+theme_override_fonts/font = ExtResource("4_pll4o")
 alignment = 1
 context_menu_enabled = false
 emoji_menu_enabled = false
@@ -78,7 +81,7 @@ offset_left = 230.0
 offset_top = -223.0
 offset_right = 270.0
 offset_bottom = -202.0
-theme_override_fonts/font = ExtResource("3_h0kxc")
+theme_override_fonts/font = ExtResource("6_py4tk")
 
 [node name="FleeButton" type="Button" parent="Control" unique_id=1888552570]
 layout_mode = 1

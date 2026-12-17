@@ -3,6 +3,8 @@ class_name Vocabulary
 # The words known by any entity
 var known_words: Array = []
 
+signal new_word(word: Word)
+
 func learn_word(speaker: Entity, word: Word) -> void:
 	if word in known_words:
 		if speaker.type == "player":
@@ -13,6 +15,7 @@ func learn_word(speaker: Entity, word: Word) -> void:
 		if speaker.type == "player":
 			# TODO: Add GUI element
 			print("You've learned ", word.name)
+			emit_signal("new_word", word)
 
 func return_random_word() -> Word:
 	return known_words.pick_random()
