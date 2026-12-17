@@ -58,5 +58,13 @@ script = ExtResource("4_0owry")
 metadata/_custom_type_script = "uid://cogqy630mjgv7"
 
 [node name="OptionsContainer" type="VBoxContainer" parent="CanvasLayer/YarnOptionsPresenter" unique_id=340678510]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 12.0
+offset_top = 348.0
+offset_right = 711.0
+offset_bottom = 482.0
+
+[node name="DialogueSelector" type="LineEdit" parent="CanvasLayer/YarnOptionsPresenter" unique_id=354434145]
+offset_right = 68.5
+offset_bottom = 31.0
+
+[connection signal="text_changed" from="CanvasLayer/YarnOptionsPresenter/DialogueSelector" to="CanvasLayer/YarnOptionsPresenter" method="_on_dialogue_selector_text_changed"]
