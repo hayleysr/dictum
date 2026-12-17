@@ -34,6 +34,8 @@ signal option_selected(index: int, option: YarnOption)
 
 @export var options_container: Container
 
+@export var dialogue_selector: LineEdit
+
 ## Scene instantiated per option. The root may be a [YarnOptionItem] (preferred) or any
 ## [BaseButton]. Edit the default scene or point this at your own to
 ## restyle options.
@@ -97,6 +99,11 @@ func _ready() -> void:
 			if child is Container:
 				options_container = child
 				break
+	if dialogue_selector == null:
+		for child in get_children():
+			if child is LineEdit:
+				dialogue_selector = child
+				break
 	if last_line_container == null and last_line_text != null:
 		last_line_container = last_line_text
 	if last_line_character_name_container == null and last_line_character_name_text != null:
@@ -117,10 +124,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		var action := option_action_prefix + str(i + 1)
 		if InputMap.has_action(action) and event.is_action_pressed(action):
 			if _current_options[i].is_available:
-				_select_option(i)
+				_select_option_from_idx(i)
 				get_viewport().set_input_as_handled()
 				return
 
+func _on_dialogue_selector_text_changed(dialogue_candidate):
+	_select_option(dialogue_candidate);
 
 func on_dialogue_started() -> void:
 	_set_presenter_visible(false)
@@ -326,6 +335,7 @@ func _return_to_pool(item: Control) -> void:
 		item.get_parent().remove_child(item)
 
 	if _button_pool.size() < _max_pool_size:
+		# fixme this is populating the button pool with all the option_item
 		_button_pool.append(item)
 	else:
 		item.queue_free()
@@ -334,6 +344,9 @@ func _return_to_pool(item: Control) -> void:
 func _get_pooled_item() -> Control:
 	while not _button_pool.is_empty():
 		var pooled: Control = _button_pool.pop_back()
+		# this goes through the button pool.
+		# i should probably find where get_pooled_item is called
+		# and that is where i should compare the linetext
 		if is_instance_valid(pooled):
 			pooled.visible = true
 			if pooled is BaseButton:
@@ -370,16 +383,17 @@ func _create_option_buttons() -> void:
 
 		if hide_unavailable and not option.is_available:
 			continue
-
+#brb
 		var item := _get_pooled_item()
 
 		if item is YarnOptionItem:
 			var opt_item := item as YarnOptionItem
 			opt_item.markup_parser = _get_markup_parser()
 			opt_item.setup(option, i)
-			var item_callback := func(idx: int): _select_option(idx)
+			var item_callback := func(idx: int): _select_option_from_idx(idx)
 			_button_callbacks[item] = item_callback
 			opt_item.option_selected.connect(item_callback)
+			
 		elif item is Button:
 			var button := item as Button
 			var plain_text := YarnMarkupParser.strip_bbcode_tags(option.text_without_character_name)
@@ -395,7 +409,7 @@ func _create_option_buttons() -> void:
 				button.add_theme_font_size_override("font_size", 40)
 			button.disabled = not option.is_available
 			var index := i
-			var callback := func(): _select_option(index)
+			var callback := func(): _select_option_from_idx(index)
 			_button_callbacks[button] = callback
 			button.pressed.connect(callback)
 		elif item.has_method("set_option_text"):
@@ -409,7 +423,34 @@ func _create_option_buttons() -> void:
 		_option_buttons.append(item)
 
 
-func _select_option(index: int) -> void:
+func _select_option(dialogue_candidate: String) -> void:
+	if not _is_showing_options or not _accepting_selection:
+		return
+		
+	for option in _current_options:
+		if not option.is_available:
+				continue
+		if option.text_without_character_name.match(dialogue_candidate):
+			print(dialogue_candidate, option.text_without_character_name)
+			_selected_index = option.option_index
+			_is_showing_options = false
+
+			if use_fade_effect:
+				await _fade_presenter_alpha(1.0, 0.0, fade_down_duration, _hurry_check(_current_token))
+
+			_set_presenter_visible(false)
+			var item := _get_presenter_canvas_item()
+			if item != null:
+				item.modulate.a = 1.0
+			_hide_last_line()
+
+			option_selected.emit(option.option_index, option)
+			_selection_made.emit(option.option_index)
+
+			_clear_options()
+			
+# legacy compatibility
+func _select_option_from_idx(index: int) -> void:
 	if not _is_showing_options or not _accepting_selection:
 		return
 

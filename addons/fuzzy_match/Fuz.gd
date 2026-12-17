@@ -1,5 +1,5 @@
 class_name Fuz
-
+# https://github.com/digineaux/FuzzySearchGodot4
 ##Max length truncates characters to match the max length, if it's >0
 ##alphabetize rearranges characters into alphabetical order. This i useful to compare ujmbled worsd
 static func Format( termA: String, termB: String,maxlength:=20,caseSensitive:=false, alphabetize:=true)->Array[String]:

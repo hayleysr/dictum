@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://5kplp02lbio2"]
 
-[ext_resource type="Script" path="res://addons/yarn_spinner/ui/option_item.gd" id="1_item"]
-[ext_resource type="Script" path="res://addons/yarn_spinner/ui/option_button.gd" id="2_button"]
+[ext_resource type="Script" uid="uid://duuv58hgqexkt" path="res://addons/yarn_spinner/ui/option_item.gd" id="1_item"]
+[ext_resource type="Script" uid="uid://ph1p851jeqbl" path="res://addons/yarn_spinner/ui/option_button.gd" id="2_button"]
 
-[node name="OptionItem" type="Control" node_paths=PackedStringArray("button")]
+[node name="OptionItem" type="Control" unique_id=620041657 node_paths=PackedStringArray("button")]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 3
 anchors_preset = 15
@@ -14,7 +14,7 @@ grow_vertical = 2
 script = ExtResource("1_item")
 button = NodePath("Button")
 
-[node name="Button" type="Button" parent="." node_paths=PackedStringArray("selection_indicator", "text_label")]
+[node name="Button" type="Button" parent="." unique_id=1651757921 node_paths=PackedStringArray("selection_indicator", "text_label")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -26,7 +26,7 @@ script = ExtResource("2_button")
 selection_indicator = NodePath("SelectionIndicator")
 text_label = NodePath("Text")
 
-[node name="Text" type="RichTextLabel" parent="Button"]
+[node name="Text" type="RichTextLabel" parent="Button" unique_id=1793166932]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -41,7 +41,7 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SelectionIndicator" type="Label" parent="Button"]
+[node name="SelectionIndicator" type="Label" parent="Button" unique_id=379814208]
 visible = false
 layout_mode = 1
 anchors_preset = 4

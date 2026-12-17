@@ -12,7 +12,9 @@ bg_color = Color(0.4083916, 0.60045075, 0.911112, 1)
 [node name="Battle" type="Node2D" unique_id=1246920155]
 script = ExtResource("1_xd4uy")
 
-[node name="ShoutTimer" type="Timer" parent="." unique_id=730990940]
+[node name="EnemyShoutTimer" type="Timer" parent="." unique_id=418267244]
+
+[node name="PlayerShoutTimer" type="Timer" parent="." unique_id=730990940]
 
 [node name="TurnTimer" type="Timer" parent="." unique_id=462575765]
 wait_time = 15.0
@@ -22,6 +24,12 @@ autostart = true
 position = Vector2(261, 261)
 scale = Vector2(1.59375, 1.59375)
 texture = ExtResource("1_7gynk")
+
+[node name="EnemyShout" type="Label" parent="." unique_id=1425017406]
+offset_left = 410.0
+offset_top = 20.0
+offset_right = 450.0
+offset_bottom = 41.0
 
 [node name="Control" type="Control" parent="." unique_id=427835118]
 layout_mode = 3
@@ -137,7 +145,8 @@ offset_right = 20.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[connection signal="timeout" from="ShoutTimer" to="." method="_on_shout_timer_timeout"]
+[connection signal="timeout" from="EnemyShoutTimer" to="." method="_on_enemy_shout_timer_timeout"]
+[connection signal="timeout" from="PlayerShoutTimer" to="." method="_on_player_shout_timer_timeout"]
 [connection signal="timeout" from="TurnTimer" to="." method="_on_turn_timer_timeout"]
 [connection signal="text_changed" from="Control/LineEdit" to="." method="_on_line_edit_text_changed"]
 [connection signal="text_submitted" from="Control/LineEdit" to="." method="_on_line_edit_text_submitted"]
