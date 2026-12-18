@@ -1,16 +1,27 @@
-extends Node2D
+extends Control
 
 var pw_dictionary = Main.pw_dictionary
 var player: Entity = Main.player
-var enemy: Entity = Entity.new("Farul", "enemy", 10, [pw_dictionary.slap, pw_dictionary.slash])
+var enemy: Entity = Main.current_enemy
+
 # determines if the enemy or player goes first
 var priority: int = randi_range(0, 1)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	match Main.tod:
+		# TODO: Replace background images with our own art
+		"Dawn":
+			$Background.texture = load("res://scenes/map/dawn.jpg")
+		"Day":
+			$Background.texture = load("res://scenes/map/day.jpg")
+		"Twilight":
+			$Background.texture = load("res://scenes/map/twilight.jpg")
+		"Night":
+			$Background.texture = load("res://scenes/map/night.jpg")
 	match priority:
 		0:
-			$Control/LineEdit.editable = true
+			$Panel/LineEdit.editable = true
 		1:
 			enemy_turn()
 
@@ -19,13 +30,18 @@ func _process(delta: float) -> void:
 	var time = str(int($TurnTimer.time_left))
 	update_timer_label(time)
 
+func end_battle() -> void:
+	get_tree().change_scene_to_file("res://scenes/map/Map.tscn")
+	Main.change_tod()
+	player.hp = player.max_hp
+
 func end_turn() -> void:
 	if enemy.hp == 0:
 		print("Victory!")
-		get_tree().change_scene_to_file("res://scenes/map/Map.tscn")
+		end_battle()
 	elif player.hp == 0:
-		print("Defeat!")
-		get_tree().change_scene_to_file("res://scenes/map/Map.tscn")
+		print("Defeat")
+		end_battle()
 	else:
 		match priority:
 			0:
@@ -33,12 +49,10 @@ func end_turn() -> void:
 				$TurnTimer.stop()
 				update_timer_label("Enemy Turn")
 				priority = 1
-				$Control/LineEdit.editable = false
 				enemy_turn()
 			1:
 				# the enemy's turn just ended
 				priority = 0
-				$Control/LineEdit.editable = true
 				$TurnTimer.start()
 
 func enemy_turn() -> void:
@@ -57,23 +71,22 @@ func enemy_turn() -> void:
 	end_turn()
 
 func update_timer_label(text) -> void:
-	$Control/TimerLabel.text = text
+	$Panel/TimerLabel.text = text
 
 func _on_dictionary_pressed() -> void:
-	var list_visible = $Control/VerbList.visible
-	$Control/VerbList.visible = !list_visible
+	var list_visible = $Panel/VerbList.visible
+	$Panel/VerbList.visible = !list_visible
 
 func _on_flee_button_pressed() -> void:
 	# Mostly just for dev purposes atm
-	print("Battle failed (flee)")
-	get_tree().change_scene_to_file("res://scenes/map/Map.tscn")
+	end_battle()
 
 func _on_line_edit_text_submitted(new_text: String) -> void:
 	# Only the player can submit words via line text
 	var sent_word = player.vocabulary.return_word(new_text)
 	if sent_word != null:
-		$Control/LineEdit.clear()
-		$Control/PlayerShout.text = sent_word.glyph
+		$Panel/LineEdit.clear()
+		$PlayerShout.text = sent_word.glyph
 		$PlayerShoutTimer.start()
 		sent_word.say(player, enemy)
 		end_turn()
@@ -82,7 +95,7 @@ func _on_line_edit_text_submitted(new_text: String) -> void:
 		print("You don't know ", new_text, "!")
 
 func update_match_label(new_text: String) -> void:
-	$Control/MatchLabel.text = new_text
+	$Panel/MatchLabel.text = new_text
 
 func _on_line_edit_text_changed(new_text: String) -> void:
 	var known_word_names: Array[String]
@@ -101,7 +114,7 @@ func _on_turn_timer_timeout() -> void:
 	end_turn()
 
 func _on_player_shout_timer_timeout() -> void:
-	$Control/PlayerShout.text = ""
+	$PlayerShout.text = ""
 
 func _on_enemy_shout_timer_timeout() -> void:
 	$EnemyShout.text = ""

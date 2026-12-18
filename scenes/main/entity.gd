@@ -7,6 +7,9 @@ var vocabulary: Vocabulary = Vocabulary.new()
 var name: String
 var type: String
 
+signal hp_damaged(value: int)
+signal armor_damaged(value: int)
+
 func _init(name_value: String, type_value: String, hitpoints: int, words: Array[Word] = []) -> void:
 	name = name_value
 	max_hp = hitpoints
@@ -29,6 +32,7 @@ func take_dmg(value: int):
 		hp = 0
 	else:
 		hp = hp - value
+	emit_signal("hp_damaged", value)
 
 func add_hp(value: int):
 	var total: int = hp + value
@@ -42,6 +46,7 @@ func remove_armor(value: int):
 		armor = 0
 	else:
 		armor = armor - value
+	emit_signal("armor_damaged", value)
 
 func add_armor(value: int):
 	armor = armor + value

@@ -3,7 +3,7 @@ class_name Noun extends Word
 var armor_value: int
 
 func _init(new_name: String, new_glyph: String, armor: int) -> void:
-	word_type = "Verb"
+	word_type = "noun"
 	name = new_name
 	glyph = new_glyph
 	armor_value = armor

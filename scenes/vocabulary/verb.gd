@@ -3,7 +3,7 @@ class_name Verb extends Word
 var damage_value: int
 
 func _init(new_name: String, new_glyph: String, dmg: int = 0) -> void:
-	word_type = "Noun"
+	word_type = "verb"
 	name = new_name
 	glyph = new_glyph
 	damage_value = dmg

@@ -1,6 +1,5 @@
 extends Control
 
-var tod: String = "Day"
 var battle = preload("res://scenes/battle/battle.tscn")
 var demo = preload("res://scenes/dialogue/demo/demo.tscn")
 
@@ -12,33 +11,9 @@ func _ready() -> void:
 #func _process(delta: float) -> void:
 	#pass
 
-func change_tod() -> void:
-	match tod:
-		"Dawn":
-			tod = "Day"
-		"Day":
-			tod = "Twilight"
-		"Twilight":
-			tod = "Night"
-		"Night":
-			tod = "Dawn"
-
-func instantiate_battle(enemy_sprite: String) -> void:
+func instantiate_battle(enemy: Entity, enemy_sprite: String) -> void:
+	Main.current_enemy = enemy
 	var instance = battle.instantiate()
-	
-	#var background: Sprite2D = Sprite2D.new()
-	#background.scale = Vector2(720, 480)
-	#match tod:
-	#	# TODO: Replace background images with our own art
-	#	"Dawn":
-	#		background.texture = load("res://scenes/map/dawn.jpg")
-	#	"Day":
-	#		background.texture = load("res://scenes/map/day.jpg")
-	#	"Twilight":
-	#		background.texture = load("res://scenes/map/twilight.jpg")
-	#	"Night":
-	#		background.texture = load("res://scenes/map/night.jpg")
-	#instance.add_child(background)
 	
 	var sprite: Sprite2D = Sprite2D.new()
 	sprite.texture = load(enemy_sprite)
@@ -57,15 +32,11 @@ func instantiate_2pdialogue(player_sprite, npc_sprite) -> void:
 	instance.add_child(playerSprite)
 	instance.add_child(npcSprite)
 	get_tree().change_scene_to_node(instance)
-	
 
 func _on_tut_node_pressed() -> void:
-	var sprite = "res://scenes/battle/enemy_sprite.png"
-	instantiate_battle(sprite)
-	change_tod()
+	instantiate_battle(Wolf.new(), "res://scenes/battle/enemy_sprite.png")
 	
 func _on_dialogue_node_pressed() -> void:
 	var farul = "res://characters/npc/farul/farul.png"
 	var protag = "res://characters/player/protag.png"
 	instantiate_2pdialogue(protag, farul)
-	change_tod()
