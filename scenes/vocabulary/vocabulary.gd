@@ -1,6 +1,6 @@
 class_name Vocabulary
 
-# The words known by any entity
+# The words known by the associated entity
 var known_words: Array = []
 
 signal new_word(word: Word)
@@ -19,8 +19,6 @@ func return_random_word() -> Word:
 	return known_words.pick_random()
 
 func return_word(name: String):
-	var word_obj = null
 	for word in known_words:
 		if word.name == name:
-			word_obj = word
-	return word_obj
+			return word

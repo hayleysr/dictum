@@ -9,6 +9,9 @@ var priority: int = randi_range(0, 1)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$PlayerSprite.texture = player.sprite
+	$EnemySprite.texture = enemy.sprite
+	
 	match Main.tod:
 		# TODO: Replace background images with our own art
 		"Dawn":
@@ -19,9 +22,10 @@ func _ready() -> void:
 			$Background.texture = load("res://scenes/map/twilight.jpg")
 		"Night":
 			$Background.texture = load("res://scenes/map/night.jpg")
+	
 	match priority:
 		0:
-			$Panel/LineEdit.editable = true
+			pass
 		1:
 			enemy_turn()
 
@@ -65,7 +69,7 @@ func enemy_turn() -> void:
 	if word.word_type == "verb":
 		word.say(enemy, player)
 	elif word.word_type == "noun":
-		word.say()
+		word.say(enemy)
 	$EnemyShout.text = word.glyph
 	$EnemyShoutTimer.start()
 	end_turn()
@@ -78,17 +82,21 @@ func _on_dictionary_pressed() -> void:
 	$Panel/VerbList.visible = !list_visible
 
 func _on_flee_button_pressed() -> void:
-	# Mostly just for dev purposes atm
+	# TODO: Add a consequence for fleeing
 	end_battle()
 
 func _on_line_edit_text_submitted(new_text: String) -> void:
 	# Only the player can submit words via line text
-	var sent_word = player.vocabulary.return_word(new_text)
+	var sent_word: Word = player.vocabulary.return_word(new_text)
 	if sent_word != null:
+		print("Word:", sent_word.word_type, sent_word.name)
 		$Panel/LineEdit.clear()
 		$PlayerShout.text = sent_word.glyph
+		if sent_word.word_type == "verb":
+			sent_word.say(player, enemy)
+		elif sent_word.word_type == "noun":
+			sent_word.say(player)
 		$PlayerShoutTimer.start()
-		sent_word.say(player, enemy)
 		end_turn()
 	else:
 		# TODO: Change to UI element
@@ -101,6 +109,7 @@ func _on_line_edit_text_changed(new_text: String) -> void:
 	var known_word_names: Array[String]
 	for word in player.vocabulary.known_words:
 		known_word_names.append(word.name)
+		
 	var entries := Fuz.ListComparisons(new_text, known_word_names)
 	if len(entries) != 0:
 		var best_match: String = entries[0].comparedTo

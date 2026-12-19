@@ -11,18 +11,10 @@ func _ready() -> void:
 #func _process(delta: float) -> void:
 	#pass
 
-func instantiate_battle(enemy: Entity, enemy_sprite: String) -> void:
+func instantiate_battle(enemy: Entity) -> void:
 	Main.current_enemy = enemy
-	var instance = battle.instantiate()
-	
-	var sprite: Sprite2D = Sprite2D.new()
-	sprite.texture = load(enemy_sprite)
-	sprite.position = Vector2(464, 100)
-	sprite.scale = Vector2(1.5, 1.5)
-	instance.add_child(sprite)
-	
-	get_tree().change_scene_to_node(instance)
-	
+	get_tree().change_scene_to_node(battle.instantiate())
+
 func instantiate_2pdialogue(player_sprite, npc_sprite) -> void:
 	var instance = demo.instantiate()
 	var playerSprite = Sprite2D.new()
@@ -33,9 +25,15 @@ func instantiate_2pdialogue(player_sprite, npc_sprite) -> void:
 	instance.add_child(npcSprite)
 	get_tree().change_scene_to_node(instance)
 
-func _on_tut_node_pressed() -> void:
-	instantiate_battle(Wolf.new(), "res://scenes/battle/enemy_sprite.png")
-	
+func _on_test_node_pressed() -> void:
+	instantiate_battle(Entity.new(
+		"Bandit",
+		"enemy",
+		10,
+		"res://sprites/enemy_sprite.png",
+		[Main.pw_dictionary.wound])
+	)
+
 func _on_dialogue_node_pressed() -> void:
 	var farul = "res://characters/npc/farul/farul.png"
 	var protag = "res://characters/player/protag.png"

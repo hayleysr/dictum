@@ -15,46 +15,92 @@ script = ExtResource("1_gwv7x")
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 43.0
+offset_bottom = 60.0
 grow_horizontal = 2
 
-[node name="PlayerHpLabel" type="Label" parent="Panel" unique_id=638351068]
-layout_mode = 1
-offset_right = 64.0
-offset_bottom = 21.0
-theme_override_font_sizes/font_size = 10
-text = "Hit Points"
-
-[node name="PlayerLifeBar" type="ProgressBar" parent="Panel" unique_id=1565469922]
+[node name="PlayerContainer" type="VBoxContainer" parent="Panel" unique_id=214691683]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_top = -7.5
-offset_right = 115.0
-offset_bottom = 7.5
+offset_top = -27.0
+offset_right = 117.0
+offset_bottom = 27.0
 grow_vertical = 2
+
+[node name="PlayerNameLabel" type="Label" parent="Panel/PlayerContainer" unique_id=270428178]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Player"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/PlayerContainer" unique_id=254510482]
+layout_mode = 2
+
+[node name="PlayerHpLabel" type="Label" parent="Panel/PlayerContainer/HBoxContainer" unique_id=638351068]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "HP"
+
+[node name="PlayerLifeBar" type="ProgressBar" parent="Panel/PlayerContainer/HBoxContainer" unique_id=1565469922]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
 theme_override_font_sizes/font_size = 8
 
-[node name="EnemyLifeBar" type="ProgressBar" parent="Panel" unique_id=1483721822]
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/PlayerContainer" unique_id=1693533737]
+layout_mode = 2
+
+[node name="PlayerArmorLabel" type="Label" parent="Panel/PlayerContainer/HBoxContainer2" unique_id=1472083829]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "AR"
+
+[node name="PlayerArmorBar" type="ProgressBar" parent="Panel/PlayerContainer/HBoxContainer2" unique_id=1264787201]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+
+[node name="EnemyContainer" type="VBoxContainer" parent="Panel" unique_id=1839436465]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -115.0
-offset_top = -7.5
-offset_bottom = 7.5
+offset_left = -117.0
+offset_top = -29.5
+offset_bottom = 29.5
 grow_horizontal = 0
 grow_vertical = 2
+
+[node name="EnemyNameLabel" type="Label" parent="Panel/EnemyContainer" unique_id=1288047539]
+custom_maximum_size = Vector2(-1, 19)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/EnemyContainer" unique_id=1358343266]
+layout_mode = 2
+
+[node name="EnemyLifeBar" type="ProgressBar" parent="Panel/EnemyContainer/HBoxContainer" unique_id=1483721822]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
 theme_override_font_sizes/font_size = 8
 
-[node name="EnemyHpLabel" type="Label" parent="Panel" unique_id=2098247828]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 21.0
-grow_horizontal = 0
+[node name="EnemyHpLabel" type="Label" parent="Panel/EnemyContainer/HBoxContainer" unique_id=2098247828]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "HP"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/EnemyContainer" unique_id=1573295220]
+layout_mode = 2
+
+[node name="EnemyArmorBar" type="ProgressBar" parent="Panel/EnemyContainer/HBoxContainer2" unique_id=1404167475]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+
+[node name="EnemyArmorLabel" type="Label" parent="Panel/EnemyContainer/HBoxContainer2" unique_id=2040210037]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "AR"

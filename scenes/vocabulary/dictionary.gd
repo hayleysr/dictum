@@ -2,7 +2,7 @@ class_name PowerWordDictionary
 
 # All of the power words in the game go here
 
-var slash = Verb.new("slash", "𐡲𐡫𐡠𐡲𐡧", 2)
+var wound = Verb.new("wound", "𐡶𐡮𐡴𐡭𐡣", 2)
 var know = Know.new()
 var leech = Leech.new()
 

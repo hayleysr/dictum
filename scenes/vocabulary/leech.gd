@@ -1,8 +1,7 @@
 class_name Leech extends Verb
 
 func _init() -> void:
-	name = "leech"
-	glyph = "𐡪𐡭𐡮𐡶"
+	super("leech", "𐡪𐡭𐡮𐡶")
 
 func say(speaker: Entity, target: Entity) -> void:
 	var rand_num: int = randi_range(1, 5)
