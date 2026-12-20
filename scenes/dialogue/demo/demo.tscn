@@ -5,8 +5,8 @@
 [ext_resource type="Resource" uid="uid://bp56da26rp0na" path="res://dictum.yarnproject" id="2_ewd04"]
 [ext_resource type="Script" uid="uid://cged8u182768u" path="res://addons/yarn_spinner/ui/line_presenter.gd" id="3_7f57q"]
 [ext_resource type="Script" uid="uid://cogqy630mjgv7" path="res://addons/yarn_spinner/ui/options_presenter.gd" id="4_0owry"]
-[ext_resource type="Script" uid="uid://5xn0e1fqvxh2" path="res://scenes/dialogue/demo/player_sprite.gd" id="5_ewdm8"]
-[ext_resource type="Script" uid="uid://dfxoqyv7udh2j" path="res://scenes/dialogue/demo/farul.gd" id="6_u4xvl"]
+[ext_resource type="Script" uid="uid://c5l06avhijnbs" path="res://scenes/dialogue/demo/player_sprite.gd" id="5_ewdm8"]
+[ext_resource type="Script" uid="uid://bryxnhmmamq7c" path="res://scenes/dialogue/demo/farul.gd" id="6_u4xvl"]
 
 [node name="demo" type="Node2D" unique_id=1829449174]
 script = ExtResource("1_m23nl")

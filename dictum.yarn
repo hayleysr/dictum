@@ -1,93 +1,82 @@
 title: Start
 position: 0, 0
 ---
-<<declare $number = 99999>>
-<<declare $name= "Skylar White">>
-<<declare $condition = false>>
-
-<<jump DemoScene>>
+<<declare $target = "Plot">>
+<<declare $chapter = 0>>
+<<jump scene>>
 ===
 
-title: DemoScene
-when: $condition == false
-when: $number > 0
-position: 0, 1
+title: scene
+when: $target == "Plot"
+when: $chapter == 0
 ---
-    <<set $number to ($number - 1)>>
-	<<hide Farul>>
-	<<show Protag>>
-    Protag: Whoa! Where am I?
-	<<show Farul>>
-    Farul: You're in the Demo Scene!
-    Protag: And what does the demo scene do?
-    Farul: Why don't you check a button and find out?
-    -> Okay.
-        <<detour CasualDialogue>>
-    -> I don't really like pressing buttons
-        <<detour AggressiveDialogue>>
-    Why don't we see what happens if-
-    <<if $condition is false>>
-        <<set $condition to true>>
-    <<endif>>
-	<<jump_to_map_menu>>
+<<hide Farul>>
+<<show Protag>>
+Protag: ... 
+Protag: ...
+-> Know
+<<show Farul>>
+Farul: Hey! Look who's finally Spoken!
+-> I can speak just fine!
+Farul: Yes, you can speak, but there's a difference...
+Farul: Language is powerful. Here in the Library, it's more powerful than you ever imagined.
+Farul: You can use words that you learned in battle.
+Farul: Check your dictionary for a list of words that you have.
+Farul: You don't have many, but, that one word you do have, you should be able to use it for something good.
+Protag: What do you mean, in battle?
+Farul: Oh! I'm going to have you fight a bandit.
+Protag: What?!
+Farul: Don't die!
 ===
 
-title: CasualDialogue
+title: scene
+when: $target == "Plot"
+when: $chapter >= 0
 ---
-    Farul: Great job clicking a button! We don't always have to jump scenes, though.
-    -> Really?
-        Farul: Yeah! I can put dialogue here if it's super short.
-        Farul: Or if it's the end of a dialogue tree. Haha.
-        Protag: Sure. That makes sense.
-    -> I knew that.
-        Farul: Oh ho ho, look who's super clever.
-        Farul: You wanna teach me something else?
-        Farul: Go on. Show me something cool.
-        -> Set the Variable to true
-            Protag: Watch this.
-            <<set $condition to true>>
-            Farul: Uhh, nothing happened.
-        -> Set the Variable to false
-            Protag: Watch this.
-            <<set $condition to false>>
-            Farul: Whoa! I get the feeling something is gonna happen when we return to the main room!
-    -> I'm done talking to you.
-        <<return>>
+<<show Protag>>
+<<show Farul>>
+Farul: Well? What'd you think?
+-> That was hard.
+-> Haha, that? That was nothing.
+-> ...
+Farul: You did pretty good out there! Say, why don't you Learn my name?
+Farul: That way, we can hang out!
+-> Farul
 ===
 
-title: AggressiveDialogue
+title: scene
+when: $target == "Farul"
 ---
-    Farul: Well, that's lame.
-    Protag: But you know what I DO like doing?
-    Farul: What?
-    Protag: Setting bombs.
-    <<set $number to 2>>
-    Farul: Huh???
-    Protag: You don't have much time left...
-    Protag: Better run.
-    <<return>>
+<<show Protag>>
+<<show Farul>>
+Farul: Good to see you again.
+-> Likewise.
+-> I wish I knew some other people to hang out with instead.
+	Farul: That's totally lame!
+	Farul: Well, I'm not gonna teach you their names. Figure it out yourself.
+Farul: Anyways, do you want to fight something else?
 ===
 
-title: DemoScene
-when: $condition == true
-position: 0, 2
+title: scene
+when: $target == "Layth"
 ---
-    Farul: Something has happened!
-    Protag: You don't mean... the condition!
-    Farul: That's right! We're technically in the same scene with the same name
-    Farul: But it reads as a different node, because we're in a different condition!
-    Protag: That's wicked.
-    <<return>>
+Layth: whoah!
 ===
 
-title: DemoScene
-when: $number <= 0
+title: scene
+when: $target == "Silus"
 ---
-    Protag: aaaand, BOOM!
-    Farul: WHAT?!
-    Protag: Hahaha, that's my bomb. You're dead now.
-    Farul:
-    Protag:
-    Farul:
-    Protag: Huh. Well that kind of sucked.
+Silus: whoah!
+===
+
+title: scene
+when: $target == "Hermie"
+---
+Hermie: whoah!
+===
+
+title: scene
+when: $target == "NPC"
+---
+you: whoah!
 ===
