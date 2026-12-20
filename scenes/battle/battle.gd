@@ -77,7 +77,7 @@ func end_turn() -> void:
 func begin_enemy_turn() -> void:
 	enemy_word = enemy.vocabulary.return_random_word()
 	var word_len: int = len(enemy_word.name)
-	$EnemyShout.text = enemy_word.glyph
+	$EnemyShout.text = enemy_word.name
 	$EnemyShout.visible_characters = 0
 	$EnemyShoutTimer.start(word_len)
 	$TurnTimer.start(word_len)
@@ -121,14 +121,14 @@ func _on_line_edit_text_submitted(new_text: String) -> void:
 			if sent_word.word_type != "verb":
 				update_error_label("You can only say verbs on your turn!", 2)
 			else:
-				update_player_shout(sent_word.glyph)
+				update_player_shout(sent_word.name)
 				sent_word.say(player, enemy)
 				end_turn()
 		else:
 			if sent_word.word_type != "noun":
 				update_error_label("You can only say nouns on the enemy's turn!", 2)
 			else:
-				update_player_shout(sent_word.glyph)
+				update_player_shout(sent_word.name)
 				sent_word.say(player)
 	else:
 		var err: String = "You don't know " + new_text + "!"
@@ -145,8 +145,8 @@ func _on_line_edit_text_changed(new_text: String) -> void:
 	var entries := Fuz.ListComparisons(new_text, known_word_names)
 	if len(entries) != 0:
 		var best_match: String = entries[0].comparedTo
-		var glyph: String = player.vocabulary.return_word(best_match).glyph
-		update_match_label(glyph)
+		var text: String = player.vocabulary.return_word(best_match).name
+		update_match_label(text)
 	else:
 		update_match_label("")
 
