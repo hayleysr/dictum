@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cesyu8401pjch" path="res://scenes/map/map.gd" id="1_ub3q0"]
 [ext_resource type="Texture2D" uid="uid://snqdanmer00e" path="res://scenes/map/wooden-floor-background_53876-88628.png" id="2_hgphw"]
-[ext_resource type="FontFile" uid="uid://22evpt6iij48" path="res://fonts/departure-mono/web/static/files/departure-mono-latin-400-normal.woff" id="2_nuen2"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i5xmn"]
 texture = ExtResource("2_hgphw")
@@ -38,15 +37,3 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Dialogue" type="Button" parent="VBoxContainer" unique_id=798435233]
-layout_mode = 2
-text = "Dialogue"
-
-[node name="BattleTest" type="Button" parent="VBoxContainer" unique_id=720272544]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_nuen2")
-text = "Battle Test"
-
-[connection signal="pressed" from="VBoxContainer/Dialogue" to="." method="_on_dialogue_node_pressed"]
-[connection signal="pressed" from="VBoxContainer/BattleTest" to="." method="_on_test_node_pressed"]

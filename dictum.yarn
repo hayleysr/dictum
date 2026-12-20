@@ -31,7 +31,7 @@ Farul: Don't die!
 
 title: scene
 when: $target == "Plot"
-when: $chapter >= 0
+when: $chapter > 0
 ---
 <<show Protag>>
 <<show Farul>>
