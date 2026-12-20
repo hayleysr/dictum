@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://c44uts8eqd54w"]
 
 [ext_resource type="Script" uid="uid://flra500ihbix" path="res://addons/yarn_spinner/dialogue_runner.gd" id="1_ewd04"]
+[ext_resource type="Script" uid="uid://d3nck3bcun7q6" path="res://scenes/dialogue/demo/demo.gd" id="1_m23nl"]
 [ext_resource type="Resource" uid="uid://bp56da26rp0na" path="res://dictum.yarnproject" id="2_ewd04"]
 [ext_resource type="Script" uid="uid://cged8u182768u" path="res://addons/yarn_spinner/ui/line_presenter.gd" id="3_7f57q"]
 [ext_resource type="Script" uid="uid://cogqy630mjgv7" path="res://addons/yarn_spinner/ui/options_presenter.gd" id="4_0owry"]
+[ext_resource type="Script" uid="uid://5xn0e1fqvxh2" path="res://scenes/dialogue/demo/player_sprite.gd" id="5_ewdm8"]
+[ext_resource type="Script" uid="uid://dfxoqyv7udh2j" path="res://scenes/dialogue/demo/farul.gd" id="6_u4xvl"]
 
 [node name="demo" type="Node2D" unique_id=1829449174]
+script = ExtResource("1_m23nl")
 
 [node name="YarnDialogueRunner" type="Node" parent="." unique_id=423351393 node_paths=PackedStringArray("presenters")]
 script = ExtResource("1_ewd04")
@@ -58,13 +62,21 @@ script = ExtResource("4_0owry")
 metadata/_custom_type_script = "uid://cogqy630mjgv7"
 
 [node name="OptionsContainer" type="VBoxContainer" parent="CanvasLayer/YarnOptionsPresenter" unique_id=340678510]
-offset_left = 12.0
-offset_top = 348.0
-offset_right = 711.0
-offset_bottom = 482.0
+offset_left = 290.0
+offset_top = 93.0
+offset_right = 450.0
+offset_bottom = 176.0
 
 [node name="DialogueSelector" type="LineEdit" parent="CanvasLayer/YarnOptionsPresenter" unique_id=354434145]
-offset_right = 68.5
-offset_bottom = 31.0
+offset_left = 4.0
+offset_top = 443.0
+offset_right = 708.0
+offset_bottom = 474.0
+
+[node name="Protag" type="Sprite2D" parent="." unique_id=642907839]
+script = ExtResource("5_ewdm8")
+
+[node name="Farul" type="Sprite2D" parent="." unique_id=2145087012]
+script = ExtResource("6_u4xvl")
 
 [connection signal="text_changed" from="CanvasLayer/YarnOptionsPresenter/DialogueSelector" to="CanvasLayer/YarnOptionsPresenter" method="_on_dialogue_selector_text_changed"]

@@ -70,8 +70,7 @@ func get_option_text() -> String:
 
 
 func _on_mouse_entered() -> void:
-	if not disabled:
-		grab_focus()
+	pass
 
 
 func _update_indicator() -> void:
@@ -89,14 +88,14 @@ func _sync_text_label_colour() -> void:
 
 func _current_font_colour() -> Color:
 	if disabled:
-		return get_theme_color("font_disabled_color")
+		return get_theme_color("font_color")
 	match get_draw_mode():
 		DRAW_PRESSED:
-			return get_theme_color("font_pressed_color")
+			return get_theme_color("font_color")
 		DRAW_HOVER:
-			return get_theme_color("font_hover_color")
+			return get_theme_color("font_color")
 		DRAW_HOVER_PRESSED:
-			return get_theme_color("font_hover_pressed_color")
+			return get_theme_color("font_color")
 	if has_focus():
 		return get_theme_color("font_focus_color")
 	return get_theme_color("font_color")
