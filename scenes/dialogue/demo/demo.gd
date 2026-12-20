@@ -10,6 +10,9 @@ func _ready() -> void:
 				dialogue_runner = child
 				break
 	dialogue_runner.dialogue_completed.connect(_on_dialogue_completed)
+	var storage := dialogue_runner.variable_storage
+	storage.set_value("$target", Main.current_conversation)
+	storage.set_value("$chapter", Main.chapter)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

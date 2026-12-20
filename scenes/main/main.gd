@@ -9,6 +9,8 @@ var player = Entity.new(
 	[pw_dictionary.know])
 var tod: String = "Day"
 var current_enemy: Entity
+var current_conversation: String = "Plot"
+var chapter = -1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
