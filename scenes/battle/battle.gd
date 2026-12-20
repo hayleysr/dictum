@@ -4,6 +4,7 @@ var pw_dictionary = Main.pw_dictionary
 var player: Entity = Main.player
 var enemy: Entity = Main.current_enemy
 var enemy_word: Word
+var battle_begun: bool = false
 
 # determines if the enemy or player goes first
 var priority: int = randi_range(0, 1)
@@ -23,22 +24,30 @@ func _ready() -> void:
 			$Background.texture = load("res://scenes/map/twilight.jpg")
 		"Night":
 			$Background.texture = load("res://scenes/map/night.jpg")
-	
-	match priority:
-		0:
-			$TurnTimer.start(10)
-		1:
-			enemy_word = enemy.vocabulary.return_random_word()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	var time = int($TurnTimer.time_left)
-	update_timer_label(str(time))
-	if priority == 0:
-		pass
+	if battle_begun == false:
+		update_timer_label($BeginLabel, str(int($BattleBeginTimer.time_left)))
 	else:
-		if enemy_word != null:
-			update_enemy_shout(time, len(enemy_word.name))
+		update_timer_label($Panel/TimerLabel ,str(int($TurnTimer.time_left)))
+		if priority == 0:
+			pass
+		else:
+			if enemy_word != null:
+				update_enemy_shout(int($TurnTimer.time_left), len(enemy_word.name))
+
+func begin_battle() -> void:
+	battle_begun = true
+	$BeginLabel.visible = false
+	$Panel/LineEdit.editable = true
+	match priority:
+		0:
+			update_error_label("Your turn!")
+			$TurnTimer.start(10)
+		1:
+			update_error_label("Enemy's turn!")
+			begin_enemy_turn()
 
 func end_battle() -> void:
 	get_tree().change_scene_to_file("res://scenes/map/Map.tscn")
@@ -57,18 +66,23 @@ func end_turn() -> void:
 			0:
 				# the player's turn just ended
 				priority = 1
-				enemy_word = enemy.vocabulary.return_random_word()
-				var word_len: int = len(enemy_word.name)
-				$EnemyShout.text = enemy_word.glyph
-				$EnemyShout.visible_characters = 0
-				$EnemyShoutTimer.start(word_len)
-				$TurnTimer.start(word_len)
+				update_error_label("Enemy's turn!")
+				begin_enemy_turn()
 			1:
 				# the enemy's turn just ended
 				$TurnTimer.start(10)
 				priority = 0
+				update_error_label("Your turn!")
 
-func enemy_turn() -> void:
+func begin_enemy_turn() -> void:
+	enemy_word = enemy.vocabulary.return_random_word()
+	var word_len: int = len(enemy_word.name)
+	$EnemyShout.text = enemy_word.glyph
+	$EnemyShout.visible_characters = 0
+	$EnemyShoutTimer.start(word_len)
+	$TurnTimer.start(word_len)
+
+func enemy_say() -> void:
 	# TODO: Potentially add an algorithm for determining which word the enemy
 	# uses based on external factors, such as player hp, time of day, etc.
 	
@@ -82,8 +96,8 @@ func update_enemy_shout(time_left: int, word_len: int):
 	#print(num_char)
 	$EnemyShout.visible_characters = num_char
 
-func update_timer_label(text) -> void:
-	$Panel/TimerLabel.text = text
+func update_timer_label(label: Label, text: String) -> void:
+	label.text = text
 
 func _on_dictionary_pressed() -> void:
 	var list_visible = $Panel/VerbList.visible
@@ -105,22 +119,20 @@ func _on_line_edit_text_submitted(new_text: String) -> void:
 	if sent_word != null:
 		if priority == 0:
 			if sent_word.word_type != "verb":
-				# TODO: Add UI feedback
-				print("You can only say verbs on your turn!")
+				update_error_label("You can only say verbs on your turn!", 2)
 			else:
 				update_player_shout(sent_word.glyph)
 				sent_word.say(player, enemy)
 				end_turn()
 		else:
 			if sent_word.word_type != "noun":
-				# TODO: Add UI feedback
-				print("You can only say nouns on the enemy's turn!")
+				update_error_label("You can only say nouns on the enemy's turn!", 2)
 			else:
 				update_player_shout(sent_word.glyph)
 				sent_word.say(player)
 	else:
-		# TODO: Add UI feedback
-		print("You don't know ", new_text, "!")
+		var err: String = "You don't know " + new_text + "!"
+		update_error_label(err)
 
 func update_match_label(new_text: String) -> void:
 	$Panel/MatchLabel.text = new_text
@@ -139,9 +151,8 @@ func _on_line_edit_text_changed(new_text: String) -> void:
 		update_match_label("")
 
 func _on_turn_timer_timeout() -> void:
-	# TODO: Add UI feedback
 	if priority == 1:
-		enemy_turn()
+		enemy_say()
 	end_turn()
 
 func _on_player_shout_timer_timeout() -> void:
@@ -149,3 +160,13 @@ func _on_player_shout_timer_timeout() -> void:
 
 func _on_enemy_shout_timer_timeout() -> void:
 	$EnemyShout.text = ""
+
+func _on_battle_begin_timer_timeout() -> void:
+	begin_battle()
+
+func update_error_label(text: String, duration: int = 1):
+	$ErrorLabel.text = text
+	$ErrorLabelTimer.start(duration)
+
+func _on_error_label_timer_timeout() -> void:
+	$ErrorLabel.text = ""
