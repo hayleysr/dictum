@@ -3,6 +3,8 @@ class_name PowerWordDictionary
 # All of the power words in the game go here
 
 var wound = Verb.new("wound", "𐡶𐡮𐡴𐡭𐡣", 2)
+var kill = Verb.new("kill", "𐡪𐡨𐡫𐡫", 10000)
+var reflect = Reflect.new()
 var know = Know.new()
 var leech = Leech.new()
 

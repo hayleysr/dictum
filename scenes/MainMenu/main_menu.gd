@@ -10,7 +10,6 @@ func _ready() -> void:
 	#pass
 
 func _on_start_pressed() -> void:
-	emit_signal("game_started")
 	get_tree().change_scene_to_file("res://scenes/map/Map.tscn")
 
 func _on_options_pressed() -> void:

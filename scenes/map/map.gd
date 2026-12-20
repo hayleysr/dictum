@@ -30,7 +30,7 @@ func _on_test_node_pressed() -> void:
 		"Bandit",
 		"enemy",
 		10,
-		"res://sprites/enemy_sprite.png",
+		"res://sprites/bandit.png",
 		[Main.pw_dictionary.wound])
 	)
 

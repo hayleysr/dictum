@@ -63,6 +63,11 @@ cache/0/50/0/glyphs/1413/offset = Vector2(3, -39)
 cache/0/50/0/glyphs/1413/size = Vector2(26, 41)
 cache/0/50/0/glyphs/1413/uv_rect = Rect2(1, 80, 26, 41)
 cache/0/50/0/glyphs/1413/texture_idx = 0
+cache/0/24/0/ascent = 39.0
+cache/0/24/0/descent = 17.0
+cache/0/24/0/underline_position = 3.0
+cache/0/24/0/underline_thickness = 1.203125
+cache/0/24/0/scale = 1.0
 
 [sub_resource type="Image" id="Image_h0kxc"]
 data = {
@@ -239,6 +244,7 @@ offset_right = 224.0
 offset_bottom = 138.0
 theme_override_colors/font_color = Color(255, 0, 0, 1)
 theme_override_fonts/font = SubResource("FontFile_agsc7")
+theme_override_font_sizes/font_size = 24
 
 [node name="EnemyShout" type="Label" parent="." unique_id=1425017406]
 layout_mode = 0

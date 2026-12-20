@@ -1,7 +1,12 @@
 extends Control
 
 var pw_dictionary = PowerWordDictionary.new()
-var player = Entity.new("Godot", "player", 20, "res://sprites/player_sprite.png", [pw_dictionary.know])
+var player = Entity.new(
+	"Godot",
+	"player",
+	20, 
+	"res://sprites/player_sprite.png", 
+	[pw_dictionary.know])
 var tod: String = "Day"
 var current_enemy: Entity
 
