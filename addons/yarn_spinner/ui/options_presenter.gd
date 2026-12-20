@@ -104,6 +104,7 @@ func _ready() -> void:
 			if child is LineEdit:
 				dialogue_selector = child
 				break
+	dialogue_selector.clear()
 	if last_line_container == null and last_line_text != null:
 		last_line_container = last_line_text
 	if last_line_character_name_container == null and last_line_character_name_text != null:
@@ -175,15 +176,7 @@ func run_options(options: Array[YarnOption], token: YarnCancellationToken = null
 	_set_presenter_visible(true)
 	options_shown.emit(options)
 
-	for item in _option_buttons:
-		if item is YarnOptionItem:
-			var opt_item := item as YarnOptionItem
-			if opt_item.is_available:
-				opt_item.grab_focus_if_available()
-				break
-		elif item is BaseButton and not (item as BaseButton).disabled:
-			(item as BaseButton).grab_focus()
-			break
+	dialogue_selector.grab_focus()
 
 	# Honour the wind-down contract: when the token fires (option timeout,
 	# or another presenter selected first), dismiss the buttons and finish
@@ -310,6 +303,7 @@ func _clear_options() -> void:
 	for button in _option_buttons:
 		_return_to_pool(button)
 	_option_buttons.clear()
+	dialogue_selector.clear()
 
 
 func _return_to_pool(item: Control) -> void:
@@ -335,7 +329,6 @@ func _return_to_pool(item: Control) -> void:
 		item.get_parent().remove_child(item)
 
 	if _button_pool.size() < _max_pool_size:
-		# fixme this is populating the button pool with all the option_item
 		_button_pool.append(item)
 	else:
 		item.queue_free()
@@ -344,9 +337,6 @@ func _return_to_pool(item: Control) -> void:
 func _get_pooled_item() -> Control:
 	while not _button_pool.is_empty():
 		var pooled: Control = _button_pool.pop_back()
-		# this goes through the button pool.
-		# i should probably find where get_pooled_item is called
-		# and that is where i should compare the linetext
 		if is_instance_valid(pooled):
 			pooled.visible = true
 			if pooled is BaseButton:
@@ -383,7 +373,7 @@ func _create_option_buttons() -> void:
 
 		if hide_unavailable and not option.is_available:
 			continue
-#brb
+			
 		var item := _get_pooled_item()
 
 		if item is YarnOptionItem:

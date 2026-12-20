@@ -14,8 +14,10 @@ when: $number > 0
 position: 0, 1
 ---
     <<set $number to ($number - 1)>>
-
+	<<hide Farul>>
+	<<show Protag>>
     Protag: Whoa! Where am I?
+	<<show Farul>>
     Farul: You're in the Demo Scene!
     Protag: And what does the demo scene do?
     Farul: Why don't you check a button and find out?
@@ -27,7 +29,7 @@ position: 0, 1
     <<if $condition is false>>
         <<set $condition to true>>
     <<endif>>
-    <<jump DemoScene>>
+	<<jump_to_map_menu>>
 ===
 
 title: CasualDialogue
