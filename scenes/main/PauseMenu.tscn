@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://gpca2webi41n"]
 
-[ext_resource type="Script" uid="uid://d38ancfq2m6ae" path="res://scenes/main/pause_menu.gd" id="1_tud1e"]
+[ext_resource type="Script" uid="uid://dvmhc14ve63gj" path="res://scenes/main/main.gd" id="1_tud1e"]
 
 [node name="PauseMenu" type="Control" unique_id=811997867]
 process_mode = 3
@@ -12,8 +12,10 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_tud1e")
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=464036734]
-layout_mode = 1
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1563697514]
+layer = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=464036734]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -26,23 +28,23 @@ offset_bottom = 85.25
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1963492994]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer" unique_id=1963492994]
 layout_mode = 2
 size_flags_horizontal = 4
 alignment = 1
 
-[node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=639837231]
+[node name="Label" type="Label" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=639837231]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "DICTUM"
 
-[node name="Resume" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1344028886]
+[node name="Resume" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=1344028886]
 layout_mode = 2
 text = "Resume"
 
-[node name="Quit" type="Button" parent="PanelContainer/VBoxContainer" unique_id=52968093]
+[node name="Quit" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=52968093]
 layout_mode = 2
 text = "Quit"
 
-[connection signal="pressed" from="PanelContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
-[connection signal="pressed" from="PanelContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

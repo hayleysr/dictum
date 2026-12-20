@@ -10,8 +10,8 @@ func _ready() -> void:
 	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-	#func _process(delta: float) -> void:
-	#pass
+func _process(delta: float) -> void:
+	escape_key()
 
 func change_tod() -> void:
 	match tod:
@@ -23,3 +23,7 @@ func change_tod() -> void:
 			tod = "Night"
 		"Night":
 			tod = "Dawn"
+
+func escape_key():
+	if Input.is_action_just_pressed("escape"):
+		get_tree().change_scene_to_file("res://scenes/MainMenu/main_menu.tscn")

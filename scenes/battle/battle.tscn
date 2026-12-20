@@ -249,14 +249,15 @@ offset_bottom = 138.0
 theme_override_colors/font_color = Color(255, 0, 0, 1)
 theme_override_fonts/font = SubResource("FontFile_pll4o")
 theme_override_font_sizes/font_size = 24
+visible_characters_behavior = 4
 
 [node name="EnemyShoutTimer" type="Timer" parent="." unique_id=418267244]
+wait_time = 8.0
 
 [node name="PlayerShoutTimer" type="Timer" parent="." unique_id=730990940]
 
 [node name="TurnTimer" type="Timer" parent="." unique_id=462575765]
-wait_time = 15.0
-autostart = true
+wait_time = 10.0
 
 [node name="Hud" parent="." unique_id=427924308 instance=ExtResource("6_fh7rg")]
 layout_mode = 1
