@@ -25,6 +25,33 @@
         }
       ],
       "yarnName": "wait"
+    },
+    {
+      "async": false,
+      "containsErrors": false,
+      "definitionName": "_yarn_command_show",
+      "fileName": "player_sprite.gd",
+      "language": "gdscript",
+      "location": {
+        "end": {
+          "character": 15,
+          "line": 16
+        },
+        "start": {
+          "character": 0,
+          "line": 15
+        }
+      },
+      "parameters": [
+        {
+          "documentation": "The name of the PlayerSprite node to call this on.",
+          "isParamsArray": false,
+          "name": "target",
+          "subtype": "PlayerSprite",
+          "type": "instance"
+        }
+      ],
+      "yarnName": "show"
     }
   ],
   "functions": [
